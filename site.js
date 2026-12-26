@@ -25,11 +25,31 @@
   }
   function countLabel(n) { return n === 1 ? "1 accomplishment" : n + " accomplishments"; }
 
+  function album() { var f = window.FAMILY; return f && f.gallery && f.gallery.length ? f : null; }
+
+  function chaptersOf(items) {
+    var chapters = [];
+    items.forEach(function (g, i) {
+      if (g.chapter || !chapters.length) chapters.push({ label: g.chapter || "", items: [] });
+      chapters[chapters.length - 1].items.push(i);
+    });
+    return chapters.map(function (c) {
+      return '<section class="chapter"><h3>' + esc(c.label) + '</h3><div class="rows" data-items="' + c.items.join(",") + '"></div></section>';
+    }).join("");
+  }
+
+  function renderFamily() {
+    var fam = album();
+    if (!fam) return '<div class="wrap">' + nav() + '</div>';
+    return '<div class="album">' + nav() + '<header class="album-head"><h1>' + esc(fam.galleryTitle) + '</h1></header>' +
+      '<main class="gallery">' + chaptersOf(fam.gallery) + '</main>' + viewer() + '</div>';
+  }
+
   function nav() {
     return '<nav class="sitenav" aria-label="Site"><a class="home" href="/"' + (page === "home" ? ' aria-current="page"' : '') + '>Gorbejar</a>' +
       KIDS.map(function (k) {
         return '<a href="/' + k + '/"' + (page === k ? ' aria-current="page"' : '') + '>' + esc(data[k].name) + '</a>';
-      }).join("") + '</nav>';
+      }).join("") + (album() ? '<a href="/family/"' + (page === "family" ? ' aria-current="page"' : '') + '>Family</a>' : '') + '</nav>';
   }
 
   function renderHome() {
@@ -44,6 +64,7 @@
       '</div>';
     if (fam.photo) h += '<figure class="family-photo"><img src="' + esc(fam.photo) + '" alt="' + esc(fam.photoAlt || "") + '" width="480" height="360"></figure>';
     h += '</header>';
+    if (album()) h += '<p class="album-link"><a href="/family/">See our family photos through the&nbsp;years&nbsp;→</a></p>';
     h += '<h2 class="section-title">Meet the kids</h2>';
     h += '<div class="kids">' + KIDS.map(function (k) {
       var kid = data[k];
@@ -66,17 +87,11 @@
 
   // Full-bleed page: big name with a cut-out photo, then the gallery in chapters.
   function renderHero(k) {
-    var kid = data[k], hero = kid.hero, chapters = [];
-    kid.gallery.forEach(function (g, i) {
-      if (g.chapter || !chapters.length) chapters.push({ label: g.chapter || "", items: [] });
-      chapters[chapters.length - 1].items.push(i);
-    });
+    var kid = data[k], hero = kid.hero;
     return '<div class="feature" data-kid="' + k + '">' + nav() +
       '<header class="hero"><h1>' + esc(kid.name) + '</h1>' +
       '<img class="cutout" src="' + esc(hero.src) + '" width="' + hero.w + '" height="' + hero.h + '" alt="' + esc(hero.alt) + '" fetchpriority="high"></header>' +
-      '<main class="gallery"><h2 class="lead">' + esc(kid.galleryTitle) + '</h2>' + chapters.map(function (c) {
-        return '<section class="chapter"><h3>' + esc(c.label) + '</h3><div class="rows" data-items="' + c.items.join(",") + '"></div></section>';
-      }).join("") + '</main>' + viewer() + '</div>';
+      '<main class="gallery"><h2 class="lead">' + esc(kid.galleryTitle) + '</h2>' + chaptersOf(kid.gallery) + '</main>' + viewer() + '</div>';
   }
 
   // Break photos into full rows, choosing the breaks that keep row heights most even.
@@ -168,10 +183,11 @@
     box.addEventListener("close", function () { stage.innerHTML = ""; });
   }
 
-  document.getElementById("app").innerHTML = KIDS.indexOf(page) >= 0 ? renderKid(page) : renderHome();
-  if (data[page] && data[page].gallery) {
-    var pics = data[page].gallery;
-    if (data[page].hero) {
+  document.getElementById("app").innerHTML = KIDS.indexOf(page) >= 0 ? renderKid(page) : page === "family" ? renderFamily() : renderHome();
+  var source = page === "family" ? album() : data[page];
+  if (source && source.gallery) {
+    var pics = source.gallery;
+    if (document.querySelector(".rows")) {
       layoutRows(pics);
       window.addEventListener("resize", function () { layoutRows(pics); });
     }

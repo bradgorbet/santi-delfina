@@ -1,0 +1,11 @@
+/* Family album: same type and colors as the home page, with full-width photo rows. */
+.album { --accent: var(--ink); --soft: var(--line); --edge: clamp(16px, 4vw, 64px); max-width: 1680px; margin: 0 auto; padding: 40px var(--edge) 96px; }
+.album-head { margin: 0 0 clamp(32px, 5vw, 64px); }
+.album .gallery { display: block; }
+.album .gallery::after { display: none; }
+.album .chapter + .chapter { margin-top: clamp(44px, 6vw, 84px); }
+.album .chapter h3 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 3vw, 34px); line-height: 1.15; margin: 0 0 14px; }
+.album .rows { display: grid; gap: 8px; }
+.album .row { display: flex; gap: 8px; }
+.album .row .shot { flex: var(--r) 1 0; max-width: none; border-radius: 10px; }
+.album .row .shot:focus-visible { outline: 4px solid var(--santi); outline-offset: -4px; }

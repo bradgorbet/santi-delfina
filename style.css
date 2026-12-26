@@ -134,3 +134,7 @@ a:focus-visible { outline: 3px solid var(--accent, var(--santi)); outline-offset
 .viewer-nav { display: flex; gap: 8px; justify-content: center; }
 .viewer-nav button.small { font-size: 16px; padding: 10px 16px; }
 @media (max-width: 520px) { .gallery { --row: 190px; gap: 8px; } .gallery::after { display: none; } .shot { max-width: none; } .shot .cap { font-size: 13px; padding: 24px 9px 8px; } }
+
+/* Link from the home page to the family album */
+.album-link { font-family: var(--ui); font-weight: 700; font-size: 18px; margin: -20px 0 44px; }
+.album-link a { color: var(--ink); text-underline-offset: 4px; }
