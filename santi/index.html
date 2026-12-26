@@ -3,18 +3,108 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
-<meta name="theme-color" content="#0e4a33">
-<title>Santi · Gorbejar</title>
-<meta name="description" content="Santi's accomplishments.">
-<link rel="stylesheet" href="/style.css?v=9">
-<link rel="stylesheet" href="/santi/santi.css?v=9">
+<meta name="theme-color" content="#0c3f2c">
+<title>Santi Gorbet | Center back, Class of 2028</title>
+<meta name="description" content="Center back, Class of 2028. Triangle United MLS NEXT Academy and East Chapel Hill High School varsity.">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Santi Gorbet | Center back, Class of 2028">
+<meta property="og:description" content="Triangle United MLS NEXT Academy and East Chapel Hill High School varsity.">
+<meta property="og:url" content="https://gorbejar.com/santi/">
+<meta property="og:image" content="https://gorbejar.com/santi/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/santi/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/santi/profile.css?v=10">
 </head>
-<body data-page="santi">
-<div id="app"></div>
-<script src="/accomplishments.js?v=9"></script>
-<script src="/site.js?v=9"></script>
+<body>
+<header class="top">
+  <div class="wrap bar"><span class="who">Santi Gorbet</span>
+    <nav aria-label="Page"><a href="#profile">Profile</a><a href="#video" data-if="highlights fullMatch">Video</a><a href="#schedule" data-if="schedule">Schedule</a><a href="#photos">Photos</a><a href="#contact" data-if="email clubCoach schoolCoach">Contact</a></nav></div>
+  <div class="wrap hero">
+    <div class="intro">
+      <h1>Santi<br>Gorbet</h1>
+      <p class="role">Center back<span>Class of 2028</span></p>
+      <p class="teams">Triangle United, MLS NEXT Academy<br>East Chapel Hill High School varsity, No.&nbsp;13</p>
+      <p class="actions"><a class="btn" data-link="highlights" hidden>Watch highlights</a><a class="btn line" data-mail hidden>Email Santi</a></p>
+    </div>
+    <img src="/santi/hero.webp" width="1160" height="1500" alt="Santi in a white Triangle United kit, about to strike the ball" fetchpriority="high">
+  </div>
+</header>
+
+<main>
+  <section id="profile" class="wrap profile">
+    <div>
+      <h2>Player profile</h2>
+      <dl id="facts">
+        <div><dt>Position</dt><dd>Center back</dd></div>
+        <div data-key="captain"><dt>Leadership</dt><dd></dd></div>
+        <div><dt>Graduation year</dt><dd>2028</dd></div>
+        <div data-key="height"><dt>Height</dt><dd></dd></div>
+        <div data-key="weight"><dt>Weight</dt><dd></dd></div>
+        <div data-key="foot"><dt>Preferred foot</dt><dd></dd></div>
+        <div><dt>Club</dt><dd>Triangle United, MLS NEXT Academy</dd></div>
+        <div><dt>High school</dt><dd>East Chapel Hill High School, varsity</dd></div>
+        <div><dt>Hometown</dt><dd>Chapel Hill, North Carolina</dd></div>
+        <div data-key="gpa"><dt>GPA</dt><dd></dd></div>
+        <div data-key="tests"><dt>Test scores</dt><dd></dd></div>
+        <div data-key="major"><dt>Intended major</dt><dd></dd></div>
+        <div><dt>Certifications</dt><dd>Soccer referee, lifeguard</dd></div>
+      </dl>
+    </div>
+    <figure class="pitch">
+      <svg viewBox="0 0 340 460" role="img" aria-label="Pitch diagram with the center back position marked in front of the goal">
+        <g fill="none" stroke="#f4f8f5" stroke-opacity=".62" stroke-width="2">
+          <rect x="14" y="14" width="312" height="432"/><path d="M14 230H326"/><circle cx="170" cy="230" r="42"/>
+          <path d="M80 14v72h180V14M124 14v26h92V14M80 446v-72h180v72M124 446v-26h92v26"/><path d="M136 86a42 42 0 0 0 68 0M136 374a42 42 0 0 1 68 0"/></g>
+        <g fill="#f4f8f5" fill-opacity=".34"><circle cx="170" cy="428" r="8"/><circle cx="50" cy="322" r="8"/><circle cx="290" cy="322" r="8"/><circle cx="212" cy="348" r="8"/><circle cx="106" cy="238" r="8"/><circle cx="170" cy="262" r="8"/><circle cx="234" cy="238" r="8"/><circle cx="66" cy="140" r="8"/><circle cx="274" cy="140" r="8"/><circle cx="170" cy="118" r="8"/></g>
+        <circle cx="128" cy="348" r="19" fill="#e3bd62"/><text x="128" y="354.500" text-anchor="middle" font-size="18" font-weight="800" fill="#0c3f2c">13</text>
+      </svg>
+      <figcaption>Center back</figcaption>
+    </figure>
+  </section>
+
+  <section id="video" class="wrap" data-if="highlights fullMatch"><h2>Video</h2><div class="player" hidden></div><p class="actions"><a class="btn dark" data-link="fullMatch" hidden>Watch a full match</a></p></section>
+  <section id="schedule" class="wrap" data-if="schedule"><h2>Upcoming games</h2><table><tbody></tbody></table></section>
+
+  <section id="photos" class="wrap">
+    <h2>In action</h2>
+    <div class="grid">
+      <button class="wide" data-full="/santi/soccer/plant-and-pass.jpg"><img src="/santi/soccer/plant-and-pass.jpg" width="1600" height="1067" loading="lazy" alt="Santi planting his foot to play the ball"></button>
+      <button data-full="/santi/soccer/goal-kick.jpg"><img src="/santi/soccer/goal-kick.jpg" width="1456" height="1600" loading="lazy" style="object-position:40% 88%" alt="Santi swinging into a kick beside the goal"></button>
+      <button data-full="/santi/soccer/2026-05-pass.jpg"><img src="/santi/soccer/2026-05-pass.jpg" width="1600" height="1565" loading="lazy" style="object-position:40% 70%" alt="Santi striking a pass"></button>
+      <button data-full="/santi/soccer/2026-04-touch.jpg"><img src="/santi/soccer/2026-04-touch.jpg" width="1200" height="1600" loading="lazy" style="object-position:50% 66%" alt="Santi controlling the ball in a green Triangle United jersey"></button>
+      <button data-full="/santi/soccer/2026-04-strike.jpg"><img src="/santi/soccer/2026-04-strike.jpg" width="1264" height="1600" loading="lazy" style="object-position:50% 86%" alt="Santi running up to strike the ball"></button>
+      <button class="wide" data-full="/santi/soccer/2024-10-strike.jpg"><img src="/santi/soccer/2024-10-strike.jpg" width="1600" height="1200" loading="lazy" style="object-position:50% 62%" alt="Santi striking the ball with an opponent chasing"></button>
+    </div>
+  </section>
+
+  <section id="contact" class="contact" data-if="email clubCoach schoolCoach"><div class="wrap"><h2>Contact</h2>
+    <dl><div data-key="email"><dt>Santi</dt><dd></dd></div><div data-key="clubCoach"><dt>Club coach</dt><dd></dd></div><div data-key="schoolCoach"><dt>High school coach</dt><dd></dd></div></dl></div></section>
+</main>
+<footer><div class="wrap"><span>Santi Gorbet, Class of 2028</span><a href="/">Family site</a></div></footer>
+<dialog aria-label="Photo"><img alt=""><button type="button" data-close>Close</button></dialog>
+<script src="/santi/profile.js?v=10"></script>
+<script>
+(function () {
+  var p = window.PROFILE || {}, $ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var has = function (k) { return p[k] && p[k].length; };
+  $("[data-if]").forEach(function (e) { e.hidden = !e.getAttribute("data-if").split(" ").some(has); });
+  $("[data-key]").forEach(function (e) {
+    var k = e.getAttribute("data-key"), dd = e.querySelector("dd"); e.hidden = !has(k); if (!has(k)) return;
+    if (k === "email") { var a = document.createElement("a"); a.href = "mailto:" + p.email; a.textContent = p.email; dd.appendChild(a); } else dd.textContent = p[k];
+  });
+  $("[data-link]").forEach(function (a) { var k = a.getAttribute("data-link"); if (has(k)) { a.href = k === "highlights" ? "#video" : p[k]; a.hidden = false; } });
+  $("[data-mail]").forEach(function (a) { if (has("email")) { a.href = "mailto:" + p.email; a.hidden = false; } });
+  if (has("highlights")) {
+    var box = document.querySelector(".player"), y = /(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/.exec(p.highlights);
+    box.hidden = false;
+    if (y) { var f = document.createElement("iframe"); f.src = "https://www.youtube-nocookie.com/embed/" + y[1]; f.title = "Santi Gorbet highlights"; f.allowFullscreen = true; box.appendChild(f); }
+    else { box.className = "actions"; var l = document.createElement("a"); l.className = "btn dark"; l.href = p.highlights; l.textContent = "Watch highlights"; box.appendChild(l); }
+  }
+  if (has("schedule")) p.schedule.forEach(function (g) { var r = document.querySelector("#schedule tbody").insertRow(); [g.date, g.event, g.place].forEach(function (t) { r.insertCell().textContent = t || ""; }); });
+  var d = document.querySelector("dialog"), im = d.querySelector("img");
+  $(".grid button").forEach(function (b) { b.addEventListener("click", function () { im.src = b.getAttribute("data-full"); im.alt = b.firstElementChild.alt; d.showModal(); }); });
+  d.addEventListener("click", function (e) { if (e.target !== im) d.close(); });
+})();
+</script>
 </body>
 </html>

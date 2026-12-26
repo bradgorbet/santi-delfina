@@ -73,6 +73,7 @@
         (kid.entries.length ? '<span class="meta">' + countLabel(kid.entries.length) + '</span>' : '') +
         '<span class="go">See ' + esc(kid.name) + '\'s page →</span></a>';
     }).join("") + '</div>';
+    h += '<p class="album-link after"><a href="/santi/album/">Santi\'s soccer photos through the years →</a></p>';
     h += '</div>';
     return h;
   }
