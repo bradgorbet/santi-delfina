@@ -89,7 +89,7 @@
   function renderHero(k) {
     var kid = data[k], hero = kid.hero;
     return '<div class="feature" data-kid="' + k + '">' + nav() +
-      '<header class="hero"><h1>' + esc(kid.name) + '</h1>' +
+      '<header class="hero">' + (hero.letters ? '<h1 aria-label="' + esc(kid.name) + '">' + kid.name.split("").map(function (c) { return '<span aria-hidden="true">' + esc(c) + '</span>'; }).join("") + '</h1>' : '<h1>' + esc(kid.name) + '</h1>') +
       '<img class="cutout" src="' + esc(hero.src) + '" width="' + hero.w + '" height="' + hero.h + '" alt="' + esc(hero.alt) + '" fetchpriority="high"></header>' +
       '<main class="gallery"><h2 class="lead">' + esc(kid.galleryTitle) + '</h2>' + chaptersOf(kid.gallery) + '</main>' + viewer() + '</div>';
   }

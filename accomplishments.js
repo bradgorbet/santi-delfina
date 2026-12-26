@@ -114,6 +114,35 @@ window.ACCOMPLISHMENTS = {
     name: "Delfina",
     about: "",
     entries: [
+    ],
+    // Photos grouped by craft. "letters: true" lets each letter of her name be styled on its own.
+    hero: { src: "/delfina/hero.webp", w: 891, h: 1500, letters: true, alt: "Delfina smiling and holding her painting of a red cardinal" },
+    galleryTitle: "Made by Delfina",
+    gallery: [
+      { chapter: "Paint", src: "/delfina/art/2021-02-dog.jpg", w: 1200, h: 1600, caption: "Dog portrait, February 2021", alt: "Delfina holding up a painting of a tan dog on a gray background" },
+      { src: "/delfina/art/2018-06-mural-palette.jpg", w: 1200, h: 1600, caption: "Emoji mural, June 2018", alt: "Delfina with a paint palette beside a wall of emoji faces" },
+      { src: "/delfina/art/2018-06-mural-glasses.jpg", w: 1200, h: 1600, caption: "Mural painter, June 2018", alt: "Delfina in purple shutter glasses holding a paint palette" },
+      { src: "/delfina/art/2017-10-wood.jpg", w: 1600, h: 1200, caption: "Painting on wood, October 2017", alt: "Delfina painting hearts on a wooden board" },
+      { src: "/delfina/art/2017-01-pastels.jpg", w: 1200, h: 1600, caption: "Pastels at the easel, January 2017", alt: "Delfina at a small wooden easel with a box of pastels" },
+      { src: "/delfina/art/2016-06-pottery-brush.jpg", w: 1600, h: 1200, caption: "Painting pottery, June 2016", alt: "Delfina painting a small ceramic piece beside a palette" },
+      { src: "/delfina/art/2016-06-pottery.jpg", w: 1600, h: 1200, caption: "Star box, June 2016", alt: "Delfina behind a table with the ceramic star box she is painting" },
+      { chapter: "Draw", src: "/delfina/art/2021-03-portrait.jpg", w: 1200, h: 1600, caption: "Portrait, March 2021", alt: "Delfina peeking over a pencil drawing of a girl with braids" },
+      { src: "/delfina/art/2017-10-friends.jpg", w: 1200, h: 1600, caption: "Three friends, October 2017", alt: "Delfina holding a drawing of three people arm in arm" },
+      { src: "/delfina/art/2016-11-dresses.jpg", w: 1600, h: 1200, caption: "Fancy dresses, November 2016", alt: "Delfina holding a large drawing of two people in dresses" },
+      { src: "/delfina/art/2015-12-mermaid.jpg", w: 1200, h: 1600, caption: "Mermaid on the whiteboard, December 2015", alt: "Delfina smiling beside a whiteboard drawing of a mermaid" },
+      { src: "/delfina/art/2015-07-whiteboard.jpg", w: 1600, h: 1200, caption: "Whiteboard, July 2015", alt: "Delfina drawing on a whiteboard with a red marker" },
+      { src: "/delfina/art/2015-06-porch.jpg", w: 1600, h: 1200, caption: "Porch drawings, June 2015", alt: "Delfina behind a whiteboard covered in blue drawings" },
+      { src: "/delfina/art/2013-10-crayons.jpg", w: 1195, h: 1600, caption: "Crayons, October 2013", alt: "Toddler Delfina drawing with a purple crayon" },
+      { chapter: "Shape and stitch", src: "/delfina/art/2025-11-pottery.jpg", w: 1600, h: 1151, caption: "Mug and spiral bowl, November 2025", alt: "A handmade white mug and a bowl with a purple spiral, seen from above" },
+      { src: "/delfina/art/2023-02-jellyfish.jpg", w: 1200, h: 1600, caption: "Crocheted jellyfish, February 2023", alt: "Two hands holding a gray crocheted jellyfish" },
+      { src: "/delfina/art/2021-10-bubble-tea.jpg", w: 1017, h: 1600, caption: "Bubble tea, October 2021", alt: "Delfina dressed as a cup of bubble tea with black balloon pearls" },
+      { src: "/delfina/art/2020-11-dreamcatcher.jpg", w: 1200, h: 1600, caption: "Dreamcatcher, November 2020", alt: "Delfina looking through a dreamcatcher with a yarn leaf" },
+      { src: "/delfina/art/2020-11-yarn-leaf.jpg", w: 1200, h: 1600, caption: "Yarn leaf, November 2020", alt: "A leaf woven from orange, pink and yellow yarn" },
+      { src: "/delfina/art/2020-09-clay.jpg", w: 1200, h: 1600, caption: "Clay pots, September 2020", alt: "Delfina kneeling beside a row of small clay pots" },
+      { chapter: "Bake and carve", src: "/delfina/art/2020-02-cookies.jpg", w: 1600, h: 1200, caption: "Cookie decorating, February 2020", alt: "Delfina icing cookies while a cat watches from a stool" },
+      { src: "/delfina/art/2017-10-pumpkin.jpg", w: 924, h: 1600, caption: "Pumpkin, October 2017", alt: "Delfina grinning behind a large carved pumpkin" },
+      { src: "/delfina/art/2016-12-gingerbread.jpg", w: 930, h: 1600, caption: "Gingerbread house, December 2016", alt: "Delfina beaming behind a small gingerbread house" },
+      { src: "/delfina/art/2015-05-flower-cookies.jpg", w: 1200, h: 1600, caption: "Flower cookies, May 2015", alt: "Delfina looking over flower-shaped cookies on sticks" }
     ]
   }
 };

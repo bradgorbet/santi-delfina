@@ -1,0 +1,70 @@
+/* Delfina's page. Everything comes from her own work: the sky, red and green from her cardinal painting,
+   and her name filled with the yarn leaf from her dreamcatcher. */
+@font-face { font-family: "Bagel Fat One"; src: url("/delfina/bagel-fat-one.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("/delfina/figtree.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+:root, :root:not([data-theme="light"]) {
+  --sky: #b8d9ec; --paper: #ffffff; --navy: #1b2a57; --cardinal: #b0183a; --leaf: #0b6b45; --plum: #8f2168; --marker: #23459c;
+  --bg: var(--sky); --surface: var(--paper); --ink: var(--navy); --muted: #34456f; --line: #9dbdd3;
+  --accent: var(--cardinal); --soft: #d5e8f3;
+  --ui: "Figtree", system-ui, sans-serif; --display: "Bagel Fat One", "Figtree", system-ui, sans-serif; --body: var(--ui);
+  color-scheme: light;
+}
+body { background: var(--sky) url("/delfina/sky.jpg") 50% 0 / 1100px; }
+.feature { --edge: clamp(16px, 4vw, 64px); overflow-x: clip; }
+.feature .sitenav { position: relative; z-index: 3; margin: 0; padding: 22px var(--edge) 0; font-size: 16px; font-weight: 600; }
+.feature .sitenav .home { font-weight: 400; font-size: 23px; }
+
+/* Hero: her head overlaps her name, and a painted green ground covers the bottom of the photo */
+.hero { position: relative; height: min(calc(100svh - 64px), 68vw); min-height: 460px; margin-bottom: clamp(56px, 8vw, 110px); }
+.hero h1 { position: absolute; inset: 1.5vw 0 auto; display: flex; justify-content: center; font-family: var(--display); font-weight: 400; font-size: 25.5vw; line-height: 1; letter-spacing: -.01em; }
+.hero h1 span { padding: 0 .012em; color: transparent; background: var(--cardinal) url("/delfina/yarn.jpg") 0 0 / 46vw; -webkit-background-clip: text; background-clip: text; }
+.hero h1 span:nth-child(2) { background-position: 24% 70%; }
+.hero h1 span:nth-child(3) { background-position: 52% 20%; }
+.hero h1 span:nth-child(4) { background-position: 80% 60%; }
+.hero h1 span:nth-child(5) { background-position: 10% 90%; }
+.hero h1 span:nth-child(6) { background-position: 60% 80%; }
+.hero h1 span:nth-child(7) { background-position: 35% 10%; }
+.hero .cutout { position: absolute; z-index: 1; bottom: 0; left: 50%; height: 73%; width: auto; max-width: none; transform: translateX(-50%); }
+.hero::after { content: ""; position: absolute; z-index: 2; left: -2%; right: -2%; bottom: -44px; height: 84px; background: var(--leaf); -webkit-mask: url("/delfina/ground.webp") 50% / 100% 100%; mask: url("/delfina/ground.webp") 50% / 100% 100%; }
+
+.gallery.gallery { display: block; padding: 0 var(--edge) 110px; max-width: 1680px; margin: 0 auto; }
+.gallery.gallery::after { display: none; }
+.lead { font-family: var(--display); font-weight: 400; font-size: clamp(36px, 5.4vw, 76px); line-height: 1; margin: 0 0 clamp(30px, 4vw, 56px); text-wrap: balance; }
+.chapter + .chapter { margin-top: clamp(56px, 7vw, 100px); }
+
+/* Chapter names sit on a single brush stroke */
+.chapter { --paint: var(--cardinal); }
+.chapter:nth-of-type(2) { --paint: var(--marker); }
+.chapter:nth-of-type(3) { --paint: var(--plum); }
+.chapter:nth-of-type(4) { --paint: var(--leaf); }
+.chapter h3 { position: relative; isolation: isolate; display: inline-block; font-family: var(--display); font-weight: 400; font-size: clamp(25px, 2.8vw, 38px); line-height: 1; color: #fff; margin: 0 0 20px -10px; padding: .52em 2.9em .56em 1em; }
+.chapter h3::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--paint); -webkit-mask: url("/delfina/stroke.webp") 0 / 100% 100%; mask: url("/delfina/stroke.webp") 0 / 100% 100%; }
+
+/* Pictures are mounted on white paper */
+.rows { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.row { display: flex; gap: 16px; }
+.row .shot { flex: var(--r) 1 0; max-width: none; padding: 9px; border-radius: 3px; background: var(--paper); box-shadow: 0 1px 2px rgb(27 42 87 / .22), 0 10px 22px -12px rgb(27 42 87 / .5); transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+.row .shot:nth-child(odd) { transform: rotate(-.45deg); }
+.row .shot:nth-child(even) { transform: rotate(.4deg); }
+.row .shot:hover { transform: rotate(0) scale(1.015); }
+.row .shot:focus-visible { outline: 4px solid var(--cardinal); outline-offset: 3px; }
+.row .shot .cap { inset: auto 9px 9px; font-size: 15px; font-weight: 600; padding: 40px 13px 11px; }
+
+.feature .viewer { border-radius: 4px; }
+.feature .viewer .stage img { border-radius: 0; }
+.feature .viewer::backdrop { background: rgb(20 32 70 / .88); }
+.feature .viewer button.small { border-radius: 4px; font-weight: 600; }
+.feature .viewer button.small:hover { background: var(--cardinal); border-color: var(--cardinal); color: #fff; }
+
+@media (max-width: 720px) {
+  body { background-size: 800px; }
+  .hero { height: 128vw; min-height: 0; max-height: 80svh; }
+  .hero h1 { font-size: 27vw; top: 5vw; }
+  .hero h1 span { background-size: 70vw; }
+  .hero .cutout { height: 77%; }
+  .hero::after { bottom: -30px; height: 58px; }
+  .rows, .row { gap: 10px; }
+  .row .shot { padding: 6px; }
+  .row .shot .cap { inset: auto 6px 6px; font-size: 12px; line-height: 1.2; padding: 22px 8px 7px; }
+}
+@media (prefers-reduced-motion: reduce) { .row .shot { transition: none; } }
