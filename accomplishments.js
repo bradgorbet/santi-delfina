@@ -115,7 +115,7 @@ window.ACCOMPLISHMENTS = {
     about: "",
     entries: [
     ],
-    // Photos grouped by craft. "letters: true" lets each letter of her name be styled on its own.
+    // Photos grouped by craft, then by sport. A "lead" on an item adds a big heading above its group. "letters: true" lets each letter of her name be styled on its own.
     hero: { src: "/delfina/hero.webp", w: 891, h: 1500, letters: true, alt: "Delfina smiling and holding her painting of a red cardinal" },
     galleryTitle: "Made by Delfina",
     gallery: [
@@ -142,7 +142,17 @@ window.ACCOMPLISHMENTS = {
       { chapter: "Bake and carve", src: "/delfina/art/2020-02-cookies.jpg", w: 1600, h: 1200, caption: "Cookie decorating, February 2020", alt: "Delfina icing cookies while a cat watches from a stool" },
       { src: "/delfina/art/2017-10-pumpkin.jpg", w: 924, h: 1600, caption: "Pumpkin, October 2017", alt: "Delfina grinning behind a large carved pumpkin" },
       { src: "/delfina/art/2016-12-gingerbread.jpg", w: 930, h: 1600, caption: "Gingerbread house, December 2016", alt: "Delfina beaming behind a small gingerbread house" },
-      { src: "/delfina/art/2015-05-flower-cookies.jpg", w: 1200, h: 1600, caption: "Flower cookies, May 2015", alt: "Delfina looking over flower-shaped cookies on sticks" }
+      { src: "/delfina/art/2015-05-flower-cookies.jpg", w: 1200, h: 1600, caption: "Flower cookies, May 2015", alt: "Delfina looking over flower-shaped cookies on sticks" },
+      { lead: "On the team", chapter: "Volleyball", src: "/delfina/teams/volley-2026-12-toss.jpg", w: 810, h: 1270, caption: "Serving, December 2026", alt: "Delfina in a pink number 7 jersey tossing the ball up to serve" },
+      { src: "/delfina/teams/volley-2026-12-swing.jpg", w: 727, h: 1070, caption: "Serving, December 2026", alt: "Delfina swinging at the ball" },
+      { src: "/delfina/teams/volley-2026-08-ten.jpg", w: 1140, h: 1380, caption: "Number 10, August 2026", alt: "Delfina from behind in a blue number 10 volleyball shirt" },
+      { src: "/delfina/teams/volley-2025-10-green.jpg", w: 490, h: 1170, caption: "Number 19, October 2025", alt: "Delfina smiling in a dark green number 19 jersey" },
+      { src: "/delfina/teams/volley-2025-10-pink.jpg", w: 473, h: 880, caption: "Pink jerseys, October 2025", alt: "Delfina on the court in a pink number 19 jersey" },
+      { chapter: "Cheer", src: "/delfina/teams/cheer-2025-12-banner.jpg", w: 1700, h: 1335, caption: "Banner carrier, December 2025", alt: "Delfina holding a wide cheerleading banner" },
+      { src: "/delfina/teams/cheer-2025-05-trophy.jpg", w: 1320, h: 1250, caption: "Trophy and flowers, May 2025", alt: "Delfina in a red uniform holding a trophy and two bouquets" },
+      { src: "/delfina/teams/cheer-2025-02-flowers.jpg", w: 735, h: 1320, caption: "Competition day, February 2025", alt: "Delfina in a green cheer uniform holding flowers" },
+      { src: "/delfina/teams/cheer-2024-09-field.jpg", w: 595, h: 1150, caption: "At the field, September 2024", alt: "Delfina in uniform with a pom-pom beside a track" },
+      { src: "/delfina/teams/cheer-2024-01-portrait.jpg", w: 1035, h: 1020, caption: "Pom-poms, January 2024", alt: "Delfina in uniform with a pom-pom in each hand" }
     ]
   }
 };

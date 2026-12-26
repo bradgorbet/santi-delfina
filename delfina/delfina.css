@@ -30,13 +30,16 @@ body { background: var(--sky) url("/delfina/sky.jpg") 50% 0 / 1100px; }
 .gallery.gallery { display: block; padding: 0 var(--edge) 110px; max-width: 1680px; margin: 0 auto; }
 .gallery.gallery::after { display: none; }
 .lead { font-family: var(--display); font-weight: 400; font-size: clamp(36px, 5.4vw, 76px); line-height: 1; margin: 0 0 clamp(30px, 4vw, 56px); text-wrap: balance; }
+.chapter + .lead { margin-top: clamp(84px, 11vw, 160px); }
 .chapter + .chapter { margin-top: clamp(56px, 7vw, 100px); }
 
 /* Chapter names sit on a single brush stroke */
 .chapter { --paint: var(--cardinal); }
 .chapter:nth-of-type(2) { --paint: var(--marker); }
 .chapter:nth-of-type(3) { --paint: var(--plum); }
-.chapter:nth-of-type(4) { --paint: var(--leaf); }
+.chapter:nth-of-type(4) { --paint: #a8420f; }
+.chapter:nth-of-type(5) { --paint: #bd1e5b; }
+.chapter:nth-of-type(6) { --paint: var(--leaf); }
 .chapter h3 { position: relative; isolation: isolate; display: inline-block; font-family: var(--display); font-weight: 400; font-size: clamp(25px, 2.8vw, 38px); line-height: 1; color: #fff; margin: 0 0 20px -10px; padding: .52em 2.9em .56em 1em; }
 .chapter h3::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--paint); -webkit-mask: url("/delfina/stroke.webp") 0 / 100% 100%; mask: url("/delfina/stroke.webp") 0 / 100% 100%; }
 

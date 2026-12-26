@@ -30,11 +30,11 @@
   function chaptersOf(items) {
     var chapters = [];
     items.forEach(function (g, i) {
-      if (g.chapter || !chapters.length) chapters.push({ label: g.chapter || "", items: [] });
+      if (g.chapter || !chapters.length) chapters.push({ label: g.chapter || "", lead: g.lead || "", items: [] });
       chapters[chapters.length - 1].items.push(i);
     });
     return chapters.map(function (c) {
-      return '<section class="chapter"><h3>' + esc(c.label) + '</h3><div class="rows" data-items="' + c.items.join(",") + '"></div></section>';
+      return (c.lead ? '<h2 class="lead">' + esc(c.lead) + '</h2>' : '') + '<section class="chapter"><h3>' + esc(c.label) + '</h3><div class="rows" data-items="' + c.items.join(",") + '"></div></section>';
     }).join("");
   }
 
