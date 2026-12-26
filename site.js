@@ -49,7 +49,7 @@
     return '<nav class="sitenav" aria-label="Site"><a class="home" href="/"' + (page === "home" ? ' aria-current="page"' : '') + '>Gorbejar</a>' +
       KIDS.map(function (k) {
         return '<a href="/' + k + '/"' + (page === k ? ' aria-current="page"' : '') + '>' + esc(data[k].name) + '</a>';
-      }).join("") + (album() ? '<a href="/family/"' + (page === "family" ? ' aria-current="page"' : '') + '>Family</a>' : '') + '</nav>';
+      }).join("") + '<a href="/clarisa/">Clarisa</a>' + (album() ? '<a href="/family/"' + (page === "family" ? ' aria-current="page"' : '') + '>Family</a>' : '') + '</nav>';
   }
 
   function renderHome() {
@@ -74,6 +74,7 @@
         '<span class="go">See ' + esc(kid.name) + '\'s page →</span></a>';
     }).join("") + '</div>';
     h += '<p class="album-link after"><a href="/santi/album/">Santi\'s soccer photos through the years →</a></p>';
+    h += '<p class="album-link after"><a href="/clarisa/">Clarisa\'s life in science →</a></p>';
     h += '</div>';
     return h;
   }

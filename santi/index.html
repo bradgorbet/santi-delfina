@@ -13,18 +13,18 @@
 <meta property="og:image" content="https://gorbejar.com/santi/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/santi/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/santi/profile.css?v=10">
+<link rel="stylesheet" href="/santi/profile.css?v=11">
 </head>
 <body>
 <header class="top">
   <div class="wrap bar"><span class="who">Santi Gorbet</span>
-    <nav aria-label="Page"><a href="#profile">Profile</a><a href="#video" data-if="highlights fullMatch">Video</a><a href="#schedule" data-if="schedule">Schedule</a><a href="#photos">Photos</a><a href="#contact" data-if="email clubCoach schoolCoach">Contact</a></nav></div>
+    <nav aria-label="Page"><a href="#profile">Profile</a><a href="#video" data-if="highlights clips fullMatch">Video</a><a href="#schedule" data-if="schedule">Schedule</a><a href="#photos">Photos</a><a href="#contact" data-if="email clubCoach schoolCoach">Contact</a></nav></div>
   <div class="wrap hero">
     <div class="intro">
       <h1>Santi<br>Gorbet</h1>
       <p class="role">Center back<span>Class of 2028</span></p>
       <p class="teams">Triangle United, MLS NEXT Academy<br>East Chapel Hill High School varsity, No.&nbsp;13</p>
-      <p class="actions"><a class="btn" data-link="highlights" hidden>Watch highlights</a><a class="btn line" data-mail hidden>Email Santi</a></p>
+      <p class="actions"><a class="btn" href="#video" data-if="highlights clips">Watch video</a><a class="btn line" data-mail hidden>Email Santi</a></p>
     </div>
     <img src="/santi/hero.webp" width="1160" height="1500" alt="Santi in a white Triangle United kit, about to strike the ball" fetchpriority="high">
   </div>
@@ -62,7 +62,7 @@
     </figure>
   </section>
 
-  <section id="video" class="wrap" data-if="highlights fullMatch"><h2>Video</h2><div class="player" hidden></div><p class="actions"><a class="btn dark" data-link="fullMatch" hidden>Watch a full match</a></p></section>
+  <section id="video" class="wrap" data-if="highlights clips fullMatch"><h2>Video</h2><div class="player" hidden></div><div class="clips" hidden></div><p class="actions"><a class="btn dark" data-link="fullMatch" hidden>Watch a full match</a></p></section>
   <section id="schedule" class="wrap" data-if="schedule"><h2>Upcoming games</h2><table><tbody></tbody></table></section>
 
   <section id="photos" class="wrap">
@@ -82,7 +82,7 @@
 </main>
 <footer><div class="wrap"><span>Santi Gorbet, Class of 2028</span><a href="/">Family site</a></div></footer>
 <dialog aria-label="Photo"><img alt=""><button type="button" data-close>Close</button></dialog>
-<script src="/santi/profile.js?v=10"></script>
+<script src="/santi/profile.js?v=11"></script>
 <script>
 (function () {
   var p = window.PROFILE || {}, $ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -92,13 +92,21 @@
     var k = e.getAttribute("data-key"), dd = e.querySelector("dd"); e.hidden = !has(k); if (!has(k)) return;
     if (k === "email") { var a = document.createElement("a"); a.href = "mailto:" + p.email; a.textContent = p.email; dd.appendChild(a); } else dd.textContent = p[k];
   });
-  $("[data-link]").forEach(function (a) { var k = a.getAttribute("data-link"); if (has(k)) { a.href = k === "highlights" ? "#video" : p[k]; a.hidden = false; } });
+  $("[data-link]").forEach(function (a) { var k = a.getAttribute("data-link"); if (has(k)) { a.href = p[k]; a.hidden = false; } });
   $("[data-mail]").forEach(function (a) { if (has("email")) { a.href = "mailto:" + p.email; a.hidden = false; } });
   if (has("highlights")) {
     var box = document.querySelector(".player"), y = /(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/.exec(p.highlights);
     box.hidden = false;
     if (y) { var f = document.createElement("iframe"); f.src = "https://www.youtube-nocookie.com/embed/" + y[1]; f.title = "Santi Gorbet highlights"; f.allowFullscreen = true; box.appendChild(f); }
     else { box.className = "actions"; var l = document.createElement("a"); l.className = "btn dark"; l.href = p.highlights; l.textContent = "Watch highlights"; box.appendChild(l); }
+  }
+  if (has("clips")) {
+    var row = document.querySelector(".clips"); row.hidden = false;
+    p.clips.forEach(function (c) {
+      var f = document.createElement("figure"), v = document.createElement("video"), t = document.createElement("figcaption"), b = document.createElement("strong");
+      v.controls = true; v.playsInline = true; v.muted = true; v.preload = "none"; v.poster = "/santi/video/" + c.file + ".jpg"; v.src = "/santi/video/" + c.file + ".mp4"; v.setAttribute("aria-label", c.title);
+      b.textContent = c.title; t.appendChild(b); t.appendChild(document.createTextNode(c.note)); f.appendChild(v); f.appendChild(t); row.appendChild(f);
+    });
   }
   if (has("schedule")) p.schedule.forEach(function (g) { var r = document.querySelector("#schedule tbody").insertRow(); [g.date, g.event, g.place].forEach(function (t) { r.insertCell().textContent = t || ""; }); });
   var d = document.querySelector("dialog"), im = d.querySelector("img");
