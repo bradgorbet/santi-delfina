@@ -139,3 +139,5 @@ a:focus-visible { outline: 3px solid var(--accent, var(--santi)); outline-offset
 .album-link { font-family: var(--ui); font-weight: 700; font-size: 18px; margin: -20px 0 44px; }
 .album-link a { color: var(--ink); text-underline-offset: 4px; }
 .album-link.after { margin: 28px 0 0; }
+
+@media (max-width: 480px) { .sitenav { gap: 6px 12px; font-size: 14px; } .sitenav .home { font-size: 18px; } }

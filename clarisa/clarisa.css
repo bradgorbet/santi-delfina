@@ -53,3 +53,4 @@ footer { background: var(--pale); padding-block: 26px; }
   .side { grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
   .life { gap: 24px 12px; } .life figure, .life .third { grid-column: span 6; } .life img { height: 68vw; } .life .tall img { height: 104vw; }
 }
+@media (max-width: 480px) { nav { gap: 6px 13px; font-size: 15px; } nav .home { font-size: 18px; } }

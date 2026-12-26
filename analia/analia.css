@@ -61,3 +61,4 @@ footer { background: var(--pale); padding-block: 26px; }
 .life { grid-template-columns: repeat(3, 1fr); } .life figure { grid-column: span 1; } .life .two { grid-column: span 2; }
 .life img { height: clamp(280px, 34vw, 400px); }
 @media (max-width: 800px) { .hero { grid-template-columns: 1fr; } .hero img { justify-self: start; width: 100%; height: auto; } .side { grid-template-columns: 1fr; } .life { grid-template-columns: 1fr 1fr; } .life figure { grid-column: span 1; } .life .two { grid-column: span 2; } .life img { height: 62vw; } }
+@media (max-width: 480px) { nav { gap: 6px 13px; font-size: 15px; } nav .home { font-size: 18px; } }
