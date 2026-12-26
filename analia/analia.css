@@ -56,11 +56,11 @@ footer { background: var(--pale); padding-block: 26px; }
 
 .stitch { display: block; width: 100%; height: 46px; }
 .hero { grid-template-columns: 1.35fr 1fr; }
-.hero img { width: min(100%, 470px); height: auto; aspect-ratio: 1007 / 1168; object-position: 50% 0; justify-self: end; }
+.hero img { width: min(100%, 440px); height: auto; aspect-ratio: 1; border-radius: 50%; justify-self: end; }
 .side { gap: 28px; }
 .life { grid-template-columns: repeat(3, 1fr); } .life figure { grid-column: span 1; } .life .two { grid-column: span 2; }
 .life img { height: clamp(280px, 34vw, 400px); }
-@media (max-width: 800px) { .hero { grid-template-columns: 1fr; } .hero img { justify-self: start; width: 100%; height: auto; } .side { grid-template-columns: 1fr; } .life { grid-template-columns: 1fr 1fr; } .life figure { grid-column: span 1; } .life .two { grid-column: span 2; } .life img { height: 62vw; } }
+@media (max-width: 800px) { .hero { grid-template-columns: 1fr; } .hero img { justify-self: center; width: min(78vw, 360px); height: auto; } .side { grid-template-columns: 1fr; } .life { grid-template-columns: 1fr 1fr; } .life figure { grid-column: span 1; } .life .two { grid-column: span 2; } .life img { height: 62vw; } }
 @media (max-width: 480px) { nav { gap: 6px 13px; font-size: 15px; } nav .home { font-size: 18px; } }
 .work { padding-top: 0; } .work .life img { height: clamp(360px, 42vw, 500px); }
 @media (max-width: 800px) { .work .life { grid-template-columns: 1fr; } .work .life img { height: 108vw; } }
