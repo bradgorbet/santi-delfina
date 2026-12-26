@@ -52,7 +52,7 @@
         (kid.entries.length ? '<span class="meta">' + countLabel(kid.entries.length) + '</span>' : '') +
         '<span class="go">See ' + esc(kid.name) + '\'s page →</span></a>';
     }).join("") + '</div>';
-    h += '<footer>Made with love for grandparents, family and friends.</footer></div>';
+    h += '</div>';
     return h;
   }
 
@@ -79,7 +79,7 @@
       }).join("") + '</div>';
     }
     if (gallery.length) h += renderGallery(kid, gallery);
-    h += '<footer>Made with love for grandparents, family and friends.</footer></div>';
+    h += '</div>';
     return h;
   }
 
