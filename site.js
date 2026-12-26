@@ -56,8 +56,54 @@
     return h;
   }
 
+  function shot(g, i) {
+    var ratio = g.w / g.h;
+    return '<button type="button" class="shot" data-i="' + i + '" style="--r:' + ratio.toFixed(4) + '" aria-label="' + (g.video ? "Play video: " : "Open photo: ") + esc(g.alt) + '">' +
+      '<img src="' + esc(g.video ? g.poster : g.src) + '" alt="" width="' + g.w + '" height="' + g.h + '" loading="lazy" decoding="async">' +
+      (g.video ? '<span class="play" aria-hidden="true"></span>' : '') +
+      '<span class="cap">' + esc(g.caption) + '</span></button>';
+  }
+
+  // Full-bleed page: big name with a cut-out photo, then the gallery in chapters.
+  function renderHero(k) {
+    var kid = data[k], hero = kid.hero, chapters = [];
+    kid.gallery.forEach(function (g, i) {
+      if (g.chapter || !chapters.length) chapters.push({ label: g.chapter || "", items: [] });
+      chapters[chapters.length - 1].items.push(i);
+    });
+    return '<div class="feature" data-kid="' + k + '">' + nav() +
+      '<header class="hero"><h1>' + esc(kid.name) + '</h1>' +
+      '<img class="cutout" src="' + esc(hero.src) + '" width="' + hero.w + '" height="' + hero.h + '" alt="' + esc(hero.alt) + '" fetchpriority="high"></header>' +
+      '<main class="gallery"><h2 class="lead">' + esc(kid.galleryTitle) + '</h2>' + chapters.map(function (c) {
+        return '<section class="chapter"><h3>' + esc(c.label) + '</h3><div class="rows" data-items="' + c.items.join(",") + '"></div></section>';
+      }).join("") + '</main>' + viewer() + '</div>';
+  }
+
+  // Break photos into full rows, choosing the breaks that keep row heights most even.
+  function layoutRows(items) {
+    document.querySelectorAll(".rows").forEach(function (el) {
+      var ids = el.getAttribute("data-items").split(",").map(Number), W = el.clientWidth, target = W < 560 ? 230 : W < 1000 ? 300 : 400;
+      var best = [{ cost: 0 }];
+      for (var end = 1; end <= ids.length; end++) {
+        best[end] = { cost: Infinity };
+        for (var start = end - 1; start >= 0; start--) {
+          var sum = ids.slice(start, end).reduce(function (s, i) { return s + items[i].w / items[i].h; }, 0);
+          var off = Math.log(W / sum / target), cost = best[start].cost + off * off;
+          if (cost < best[end].cost) best[end] = { cost: cost, from: start };
+        }
+      }
+      var rows = [];
+      for (var e = ids.length; e > 0; e = best[e].from) rows.unshift(ids.slice(best[e].from, e));
+      var key = rows.map(function (r) { return r.length; }).join();
+      if (el.getAttribute("data-key") === key) return;
+      el.setAttribute("data-key", key);
+      el.innerHTML = rows.map(function (r) { return '<div class="row">' + r.map(function (i) { return shot(items[i], i); }).join("") + '</div>'; }).join("");
+    });
+  }
+
   function renderKid(k) {
     var kid = data[k];
+    if (kid.hero && kid.gallery) return renderHero(k);
     var h = '<div class="wrap kid" data-kid="' + k + '">' + nav();
     h += '<div class="intro"><h1 style="font-size:clamp(40px,8vw,64px);color:var(--accent)">' + esc(kid.name) + '</h1>';
     if (kid.about) h += '<p class="about">' + esc(kid.about) + '</p>';
@@ -85,14 +131,11 @@
 
   function renderGallery(kid, items) {
     return '<section class="gallery-section"><h2 class="section-title">' + esc(kid.galleryTitle || "Photos") + '</h2><div class="gallery">' +
-      items.map(function (g, i) {
-        var ratio = g.w / g.h;
-        return '<button type="button" class="shot" data-i="' + i + '" style="--r:' + ratio.toFixed(4) + '" aria-label="' + (g.video ? "Play video: " : "Open photo: ") + esc(g.alt) + '">' +
-          '<img src="' + esc(g.video ? g.poster : g.src) + '" alt="" width="' + g.w + '" height="' + g.h + '" loading="lazy" decoding="async">' +
-          (g.video ? '<span class="play" aria-hidden="true"></span>' : '') +
-          '<span class="cap">' + esc(g.caption) + '</span></button>';
-      }).join("") + '</div></section>' +
-      '<dialog class="viewer" aria-label="Photo viewer"><div class="stage"></div><p class="viewer-cap" aria-live="polite"></p>' +
+      items.map(shot).join("") + '</div></section>' + viewer();
+  }
+
+  function viewer() {
+    return '<dialog class="viewer" aria-label="Photo viewer"><div class="stage"></div><p class="viewer-cap" aria-live="polite"></p>' +
       '<div class="viewer-nav"><button type="button" class="small" data-go="-1">Previous</button><button type="button" class="small" data-go="1">Next</button><button type="button" class="small" data-close>Close</button></div></dialog>';
   }
 
@@ -126,5 +169,12 @@
   }
 
   document.getElementById("app").innerHTML = KIDS.indexOf(page) >= 0 ? renderKid(page) : renderHome();
-  if (data[page] && data[page].gallery) wireGallery(data[page].gallery);
+  if (data[page] && data[page].gallery) {
+    var pics = data[page].gallery;
+    if (data[page].hero) {
+      layoutRows(pics);
+      window.addEventListener("resize", function () { layoutRows(pics); });
+    }
+    wireGallery(pics);
+  }
 })();

@@ -1,0 +1,47 @@
+/* Santi's page. Colors come from his Triangle United kit: green, gold lettering, white. */
+:root, :root:not([data-theme="light"]) {
+  --pitch: #0e4a33; --shade: #0a3625; --gold: #e3bd62; --chalk: #f3f8f4; --mist: #b5cfc0;
+  --bg: var(--pitch); --surface: var(--shade); --ink: var(--chalk); --muted: var(--mist); --line: #2f6b52;
+  --accent: var(--gold); --soft: var(--shade);
+  --ui: "Archivo", system-ui, sans-serif; --display: var(--ui); --body: var(--ui);
+  color-scheme: dark;
+}
+.feature { --edge: clamp(16px, 4vw, 64px); overflow-x: clip; }
+
+.feature .sitenav { position: relative; z-index: 3; margin: 0; padding: 22px var(--edge) 0; font-size: 16px; }
+.feature .sitenav .home { font-weight: 800; font-stretch: 110%; }
+.feature .sitenav a:hover { color: var(--gold); }
+
+/* Hero: he stands in front of his name, on a painted touchline */
+.hero { position: relative; display: grid; justify-items: center; height: min(calc(100svh - 70px), 62vw); min-height: 440px; margin-bottom: clamp(48px, 8vw, 110px); border-bottom: 5px solid var(--chalk); }
+.hero h1 { position: absolute; left: 0; right: 0; bottom: 12%; text-align: center; font-size: 30vw; line-height: .72; font-weight: 900; font-stretch: 100%; letter-spacing: -.045em; text-transform: uppercase; white-space: nowrap; color: var(--gold); }
+.hero .cutout { position: absolute; bottom: -10px; left: 50%; height: 100%; width: auto; max-width: none; transform: translateX(-52%); }
+
+.gallery.gallery { display: block; padding: 0 var(--edge) 96px; max-width: 1680px; margin: 0 auto; }
+.lead { font-size: clamp(30px, 4.6vw, 64px); line-height: 1.02; font-weight: 800; font-stretch: 100%; letter-spacing: -.02em; word-spacing: .08em; margin: 0 0 clamp(28px, 4vw, 56px); text-wrap: balance; }
+.chapter + .chapter { margin-top: clamp(48px, 7vw, 96px); }
+.chapter h3 { font-size: clamp(20px, 2vw, 28px); font-weight: 700; letter-spacing: -.01em; margin: 0 0 16px; color: var(--gold); }
+.rows { display: grid; gap: 6px; }
+.row { display: flex; gap: 6px; }
+.row .shot { flex: var(--r) 1 0; max-width: none; border-radius: 0; background: var(--shade); }
+.row .shot img { transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.row .shot:hover img { transform: scale(1.035); }
+.row .shot:focus-visible { outline: 4px solid var(--gold); outline-offset: -4px; }
+.row .shot .cap { font-size: 15px; padding: 40px 14px 12px; }
+.row .shot .play { background: var(--gold); width: 48px; height: 48px; }
+.row .shot .play::after { left: 18px; top: 14px; border-left: 16px solid var(--shade); border-block-width: 10px; }
+
+.feature .viewer { background: var(--shade); border-radius: 0; }
+.feature .viewer .stage img, .feature .viewer .stage video { border-radius: 0; }
+.feature .viewer::backdrop { background: rgb(4 24 16 / .92); }
+.feature .viewer button.small { border-radius: 0; background: transparent; }
+.feature .viewer button.small:hover { background: var(--gold); border-color: var(--gold); color: var(--shade); }
+
+@media (max-width: 720px) {
+  .hero { height: 118vw; min-height: 0; max-height: 78svh; }
+  .hero h1 { font-size: 35vw; font-stretch: 78%; bottom: 14%; }
+  .hero .cutout { height: 97%; }
+  .rows, .row { gap: 4px; }
+  .row .shot .cap { font-size: 13px; padding: 28px 10px 9px; }
+}
+@media (prefers-reduced-motion: reduce) { .row .shot img { transition: none; } .row .shot:hover img { transform: none; } }
